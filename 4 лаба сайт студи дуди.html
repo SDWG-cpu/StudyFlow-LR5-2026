@@ -83,6 +83,19 @@ nav a:hover {
   color: var(--purple);
   background: var(--purple-soft);
 }
+.menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e4e6ef;
+  border-radius: 11px;
+  background: white;
+  color: var(--ink);
+  font-size: 1.35rem;
+  cursor: pointer;
+}
 
 main {
   max-width: 1180px;
@@ -199,6 +212,15 @@ h1 span {
 }
 .visual::before { width: 255px; height: 255px; }
 .visual::after { width: 315px; height: 315px; }
+.hero-photo {
+  display: block;
+  width: 100%;
+  max-height: 150px;
+  margin: 0 0 14px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: 16px;
+}
 .dash {
   width: 100%;
   max-width: 370px;
@@ -213,6 +235,40 @@ h1 span {
   font-size: 1.12rem;
   letter-spacing: -.02em;
 }
+.task-counter {
+  margin: -5px 0 8px;
+  color: var(--muted);
+  font-size: .82rem;
+}
+.task-form {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+.task-form input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #dde0ea;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+}
+.task-form input:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(102, 88, 211, .1);
+}
+.task-form button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--purple);
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+.task-list { max-height: 220px; overflow-y: auto; }
 .task {
   display: flex;
   align-items: center;
@@ -221,21 +277,31 @@ h1 span {
   border-bottom: 1px solid #f0f1f6;
 }
 .task:last-child { border-bottom: 0; }
-.dot {
-  width: 12px;
-  height: 12px;
-  flex: 0 0 12px;
+.task button {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  place-items: center;
+  padding: 0;
+  border: 2px solid #cbc9e9;
   border-radius: 4px;
-  background: var(--purple);
-  box-shadow: 0 0 0 4px var(--purple-soft);
+  background: white;
+  color: white;
+  cursor: pointer;
 }
-.task:nth-child(3) .dot {
+.task.completed button {
+  border-color: #32b98a;
   background: #32b98a;
-  box-shadow: 0 0 0 4px #e4f8ef;
 }
-.task:nth-child(4) .dot {
-  background: #f0b447;
-  box-shadow: 0 0 0 4px #fff4dc;
+.task.completed button::after {
+  content: "✓";
+  font-size: .72rem;
+  font-weight: 800;
+}
+.task.completed b {
+  color: var(--muted);
+  text-decoration: line-through;
 }
 .task b { font-size: .94rem; }
 .task small {
@@ -261,6 +327,34 @@ section { padding: 44px 0; scroll-margin-top: 90px; }
   margin: 0;
   color: var(--muted);
 }
+.planning-layout,
+.features-layout {
+  display: grid;
+  align-items: center;
+  gap: 28px;
+}
+.planning-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr);
+}
+.planning-layout .section-head {
+  margin: 0;
+  text-align: left;
+}
+.features-layout {
+  grid-template-columns: minmax(240px, .9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+}
+.planning-photo,
+.student-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 430px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+.features-layout .grid { grid-template-columns: 1fr; }
 .grid,
 .steps {
   display: grid;
@@ -364,18 +458,32 @@ footer {
 }
 @media (max-width: 680px) {
   header { position: relative; }
+  .menu-toggle {
+    display: inline-flex;
+  }
   .nav {
-    align-items: flex-start;
-    flex-direction: column;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
     gap: 10px;
     padding: 14px 20px;
   }
   nav {
+    display: none;
     width: 100%;
+    order: 3;
+    flex-direction: column;
     justify-content: flex-start;
     gap: 3px;
   }
-  nav a { padding: 7px 9px; font-size: .9rem; }
+  nav.open { display: flex; }
+  nav a {
+    width: 100%;
+    padding: 9px 7px;
+    border-top: 1px solid #f0f1f6;
+    border-radius: 0;
+    font-size: .9rem;
+  }
   main { padding: 12px 20px 50px; }
   .hero {
     grid-template-columns: 1fr;
@@ -389,6 +497,14 @@ footer {
   .visual { min-height: 300px; border-radius: 26px; }
   .visual::before { width: 210px; height: 210px; }
   .visual::after { width: 270px; height: 270px; }
+  .hero-photo { max-height: 140px; }
+  .planning-layout,
+  .features-layout { grid-template-columns: 1fr; }
+  .planning-layout .section-head {
+    text-align: center;
+  }
+  .planning-photo,
+  .student-photo { max-height: 300px; }
   section { padding: 34px 0; scroll-margin-top: 20px; }
   .section-head { margin-bottom: 24px; }
   .grid, .steps { grid-template-columns: 1fr; gap: 14px; }
@@ -409,7 +525,8 @@ footer {
 <header>
   <div class="nav">
     <a class="logo" href="#top">✦ StudyFlow</a>
-    <nav aria-label="Основная навигация">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть меню">☰</button>
+    <nav id="main-menu" aria-label="Основная навигация">
       <a href="#about">О проекте</a>
       <a href="#features">Возможности</a>
       <a href="#steps">Как начать</a>
@@ -428,20 +545,31 @@ footer {
         <a class="btn secondary" href="#steps">Как это работает</a>
       </div>
     </div>
-    <div class="visual" role="img" aria-label="Иллюстрация списка задач">
+    <div class="visual" aria-label="Учебное место и интерактивный список задач">
+      <img class="hero-photo" src="images/study-desk.jpg" alt="Рабочее место студента с учебными материалами">
       <div class="dash">
         <h3>План на сегодня ✨</h3>
-        <div class="task"><span class="dot"></span><div><b>Разобрать лекцию</b><small>Информатика · 30 минут</small></div></div>
-        <div class="task"><span class="dot"></span><div><b>Решить практику</b><small>Математика · 45 минут</small></div></div>
-        <div class="task"><span class="dot"></span><div><b>Подготовить проект</b><small>Дедлайн · пятница</small></div></div>
+        <p class="task-counter" id="task-counter" aria-live="polite">Выполнено: 0 из 3</p>
+        <form class="task-form" id="task-form">
+          <input id="task-input" type="text" maxlength="80" placeholder="Новая учебная задача" aria-label="Название учебной задачи" required>
+          <button type="submit" aria-label="Добавить задачу">+</button>
+        </form>
+        <div class="task-list" id="task-list">
+          <div class="task"><button type="button" aria-label="Отметить задачу «Разобрать лекцию» выполненной"></button><div><b>Разобрать лекцию</b><small>Информатика · 30 минут</small></div></div>
+          <div class="task"><button type="button" aria-label="Отметить задачу «Решить практику» выполненной"></button><div><b>Решить практику</b><small>Математика · 45 минут</small></div></div>
+          <div class="task"><button type="button" aria-label="Отметить задачу «Подготовить проект» выполненной"></button><div><b>Подготовить проект</b><small>Дедлайн · пятница</small></div></div>
+        </div>
       </div>
     </div>
   </section>
   <section id="about">
-    <div class="section-head">
-      <div class="eyebrow">О проекте</div>
-      <h2>Учебный план, который работает на тебя</h2>
-      <p>StudyFlow — концепция цифрового помощника для студентов. Его задача — сделать учебную нагрузку понятной и помочь распределять время без лишней сложности.</p>
+    <div class="planning-layout">
+      <img class="planning-photo" src="images/planning.jpg" alt="Студент составляет учебный план">
+      <div class="section-head">
+        <div class="eyebrow">О проекте</div>
+        <h2>Учебный план, который работает на тебя</h2>
+        <p>StudyFlow — концепция цифрового помощника для студентов. Его задача — сделать учебную нагрузку понятной и помочь распределять время без лишней сложности.</p>
+      </div>
     </div>
   </section>
   <section id="features">
@@ -450,10 +578,13 @@ footer {
       <h2>Всё необходимое — под рукой</h2>
       <p>Три базовых инструмента для организации учебного процесса.</p>
     </div>
-    <div class="grid">
-      <article class="card"><div class="emoji">🗓️</div><h3>Планирование</h3><p>Разделяй большие задания на небольшие шаги и назначай удобные сроки.</p></article>
-      <article class="card"><div class="emoji">🎯</div><h3>Приоритеты</h3><p>Сначала выполняй важные задачи и держи ближайшие дедлайны на виду.</p></article>
-      <article class="card"><div class="emoji">📈</div><h3>Прогресс</h3><p>Отмечай завершённые дела и замечай, как продвигаешься к цели.</p></article>
+    <div class="features-layout">
+      <img class="student-photo" src="images/student.jpg" alt="Студент работает над учебными возможностями">
+      <div class="grid">
+        <article class="card"><div class="emoji">🗓️</div><h3>Планирование</h3><p>Разделяй большие задания на небольшие шаги и назначай удобные сроки.</p></article>
+        <article class="card"><div class="emoji">🎯</div><h3>Приоритеты</h3><p>Сначала выполняй важные задачи и держи ближайшие дедлайны на виду.</p></article>
+        <article class="card"><div class="emoji">📈</div><h3>Прогресс</h3><p>Отмечай завершённые дела и замечай, как продвигаешься к цели.</p></article>
+      </div>
     </div>
   </section>
   <section id="steps">
@@ -478,5 +609,90 @@ footer {
   </section>
 </main>
 <footer>© 2026 StudyFlow · Учебный концепт лендинга</footer>
+<script>
+const taskForm = document.getElementById('task-form');
+const taskInput = document.getElementById('task-input');
+const taskList = document.getElementById('task-list');
+const taskCounter = document.getElementById('task-counter');
+
+function updateTaskCounter() {
+  const tasks = taskList.querySelectorAll('.task');
+  const completed = taskList.querySelectorAll('.task.completed');
+  taskCounter.textContent = `Выполнено: ${completed.length} из ${tasks.length}`;
+}
+
+taskForm.addEventListener('submit', function (event) {
+  event.preventDefault();
+  const title = taskInput.value.trim();
+  if (!title) {
+    taskInput.focus();
+    return;
+  }
+
+  const task = document.createElement('div');
+  task.className = 'task';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', `Отметить задачу «${title}» выполненной`);
+  const label = document.createElement('div');
+  const name = document.createElement('b');
+  name.textContent = title;
+  label.appendChild(name);
+  task.append(button, label);
+  taskList.appendChild(task);
+  taskInput.value = '';
+  taskInput.focus();
+  updateTaskCounter();
+});
+
+taskList.addEventListener('click', function (event) {
+  const button = event.target.closest('.task button');
+  if (!button) return;
+  const task = button.closest('.task');
+  task.classList.toggle('completed');
+  const title = task.querySelector('b').textContent;
+  const isCompleted = task.classList.contains('completed');
+  button.setAttribute('aria-label', isCompleted
+    ? `Снять отметку выполнения с задачи «${title}»`
+    : `Отметить задачу «${title}» выполненной`);
+  updateTaskCounter();
+});
+
+const menuToggle = document.querySelector('.menu-toggle');
+const menu = document.getElementById('main-menu');
+
+function closeMenu() {
+  menu.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.setAttribute('aria-label', 'Открыть меню');
+  menuToggle.textContent = '☰';
+}
+
+menuToggle.addEventListener('click', function () {
+  const isOpen = menu.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+  menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+  menuToggle.textContent = isOpen ? '×' : '☰';
+});
+
+menu.addEventListener('click', function (event) {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  event.preventDefault();
+  const target = document.querySelector(link.getAttribute('href'));
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  closeMenu();
+});
+
+document.addEventListener('keydown', function (event) {
+  if (event.key === 'Escape') closeMenu();
+});
+
+window.addEventListener('resize', function () {
+  if (window.innerWidth > 680) closeMenu();
+});
+
+updateTaskCounter();
+</script>
 </body>
 </html>
