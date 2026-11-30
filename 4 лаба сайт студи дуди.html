@@ -9,20 +9,111 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
 header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e8eaf2}
 .nav{max-width:1120px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{font-size:1.25rem;font-weight:800;color:var(--purple)}nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-size:.94rem}nav a:hover{color:var(--purple)}
-main{max-width:1120px;margin:auto;padding:28px 24px 60px}.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:32px;padding:55px 0 65px}.eyebrow{color:var(--purple);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}h1{font-size:clamp(2.4rem,5vw,4.3rem);line-height:1.08;margin:14px 0 20px;letter-spacing:-.04em}h1 span{color:var(--purple)}.lead{font-size:1.12rem;color:var(--muted);max-width:560px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-block;border-radius:12px;padding:12px 19px;background:var(--purple);color:white;text-decoration:none;font-weight:700;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-3px);box-shadow:0 9px 20px #6658d333}.btn.secondary{background:white;color:var(--ink);border:1px solid #e4e6ef}.visual{background:linear-gradient(140deg,#e9e6ff,#d9f9eb);padding:26px;border-radius:28px;min-height:300px;display:flex;align-items:center;justify-content:center}.dash{background:white;border-radius:20px;padding:22px;width:100%;max-width:360px;box-shadow:0 20px 45px #33333312}.dash h3{margin:0 0 14px}.task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f0f1f6}.dot{width:12px;height:12px;border-radius:4px;background:var(--purple)}.task:nth-child(3) .dot{background:#32b98a}.task:nth-child(4) .dot{background:#f4b544}.task small{display:block;color:var(--muted)}section{padding:38px 0;scroll-margin-top:85px}.section-head{text-align:center;max-width:650px;margin:0 auto 28px}.section-head h2{font-size:2rem;line-height:1.2;margin:8px 0}.section-head p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--card);padding:24px;border:1px solid #eceef5;border-radius:18px;transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);box-shadow:0 15px 35px #292d4510}.emoji{font-size:1.8rem}.card h3{margin:12px 0 7px}.card p{color:var(--muted);margin:0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step-num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#eeebff;color:var(--purple);font-weight:800}.cta{background:#242842;color:white;border-radius:24px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:24px}.cta p{color:#d4d7e8;margin-bottom:0}.cta h2{margin:0;font-size:1.8rem}footer{border-top:1px solid #e8eaf2;padding:25px 24px;text-align:center;color:var(--muted);font-size:.9rem}
-@media(max-width:760px){.nav{align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{grid-template-columns:1fr;padding-top:30px}.visual{min-height:260px}.grid,.steps{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column}main{padding-left:18px;padding-right:18px}}
+.menu-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid #e4e6ef;border-radius:11px;background:white;color:var(--ink);font-size:1.35rem;cursor:pointer}
+main{max-width:1120px;margin:auto;padding:28px 24px 60px}.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:32px;padding:55px 0 65px}.eyebrow{color:var(--purple);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}h1{font-size:clamp(2.4rem,5vw,4.3rem);line-height:1.08;margin:14px 0 20px;letter-spacing:-.04em}h1 span{color:var(--purple)}.lead{font-size:1.12rem;color:var(--muted);max-width:560px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-block;border-radius:12px;padding:12px 19px;background:var(--purple);color:white;text-decoration:none;font-weight:700;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-3px);box-shadow:0 9px 20px #6658d333}.btn.secondary{background:white;color:var(--ink);border:1px solid #e4e6ef}.visual{background:linear-gradient(140deg,#e9e6ff,#d9f9eb);padding:26px;border-radius:28px;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}.hero-photo{display:block;width:100%;max-height:150px;object-fit:cover;border-radius:14px}.dash{background:white;border-radius:20px;padding:22px;width:100%;max-width:360px;box-shadow:0 20px 45px #33333312}.dash h3{margin:0 0 4px}.planning-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px}.planning-layout .section-head{text-align:left;margin:0}.planning-photo,.student-photo{display:block;width:100%;height:auto;object-fit:cover;border-radius:18px}.planning-photo{max-height:300px}.features-layout{display:grid;grid-template-columns:.9fr 1.1fr;align-items:stretch;gap:18px}.student-photo{height:100%;max-height:430px}.features-layout .grid{grid-template-columns:1fr}.task-counter{margin:0 0 10px;color:var(--muted);font-size:.82rem}.task-form{display:flex;gap:8px;margin:12px 0}.task-form input{width:100%;min-width:0;border:1px solid #dde0ea;border-radius:10px;padding:10px 12px;font:inherit;color:var(--ink);outline:none}.task-form input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #6658d31a}.task-form button{border:0;border-radius:10px;padding:10px 12px;background:var(--purple);color:white;font-weight:800;cursor:pointer}.task-list{max-height:260px;overflow-y:auto}.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f1f6}.task button{display:grid;place-items:center;flex:0 0 19px;width:19px;height:19px;padding:0;border:2px solid #cbc9e9;border-radius:6px;background:white;color:white;cursor:pointer}.task.completed button{border-color:#32b98a;background:#32b98a}.task.completed button::after{content:"✓";font-size:.72rem;font-weight:800}.task-label{min-width:0}.task.completed .task-label b{text-decoration:line-through;color:var(--muted)}section{padding:38px 0;scroll-margin-top:85px}.section-head{text-align:center;max-width:650px;margin:0 auto 28px}.section-head h2{font-size:2rem;line-height:1.2;margin:8px 0}.section-head p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--card);padding:24px;border:1px solid #eceef5;border-radius:18px;transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);box-shadow:0 15px 35px #292d4510}.emoji{font-size:1.8rem}.card h3{margin:12px 0 7px}.card p{color:var(--muted);margin:0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step-num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#eeebff;color:var(--purple);font-weight:800}.cta{background:#242842;color:white;border-radius:24px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:24px}.cta p{color:#d4d7e8;margin-bottom:0}.cta h2{margin:0;font-size:1.8rem}footer{border-top:1px solid #e8eaf2;padding:25px 24px;text-align:center;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.nav{align-items:center;flex-direction:row;flex-wrap:wrap}.menu-toggle{display:inline-flex}nav{display:none;width:100%;order:3;flex-direction:column;gap:0;padding:8px 0 2px}nav.open{display:flex}nav a{width:100%;padding:9px 4px;border-top:1px solid #f0f1f6}.hero{grid-template-columns:1fr;padding-top:30px}.visual{min-height:260px}.hero-photo{max-height:none}.planning-layout,.features-layout{grid-template-columns:1fr}.planning-layout .section-head{text-align:center}.planning-photo,.student-photo{max-height:280px}.grid,.steps{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column}main{padding-left:18px;padding-right:18px}}
 </style>
 </head>
 <body>
-<header><div class="nav"><a class="logo" href="#top" style="text-decoration:none">✦ StudyFlow</a><nav aria-label="Основная навигация"><a href="#about">О проекте</a><a href="#features">Возможности</a><a href="#steps">Как начать</a><a href="#contacts">Контакты</a></nav></div></header>
+<header><div class="nav"><a class="logo" href="#top" style="text-decoration:none">✦ StudyFlow</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть меню">☰</button><nav id="main-menu" aria-label="Основная навигация"><a href="#about">О проекте</a><a href="#features">Возможности</a><a href="#steps">Как начать</a><a href="#contacts">Контакты</a></nav></div></header>
 <main id="top">
 <section class="hero">
 <div><div class="eyebrow">Учёба без хаоса</div><h1>Планируй меньше.<br><span>Успевай больше.</span></h1><p class="lead">StudyFlow — простой подход к учебным задачам, дедлайнам и личным целям. Собери всё важное в одном месте и освободи время для главного.</p><div class="actions"><a class="btn" href="#features">Посмотреть возможности →</a><a class="btn secondary" href="#steps">Как это работает</a></div></div>
-<div class="visual" aria-label="Иллюстрация списка задач"><div class="dash"><h3>План на сегодня ✨</h3><div class="task"><span class="dot"></span><div><b>Разобрать лекцию</b><small>Информатика · 30 минут</small></div></div><div class="task"><span class="dot"></span><div><b>Решить практику</b><small>Математика · 45 минут</small></div></div><div class="task"><span class="dot"></span><div><b>Подготовить проект</b><small>Дедлайн · пятница</small></div></div></div></div>
+<div class="visual" aria-label="Учебное место и интерактивный список задач"><img class="hero-photo" src="images/study-desk.jpg" alt="Рабочее место студента с учебными материалами"><div class="dash"><h3>План на сегодня ✨</h3><p class="task-counter" id="task-counter" aria-live="polite">Выполнено: 0 из 3</p><form class="task-form" id="task-form"><input id="task-input" type="text" maxlength="80" placeholder="Новая учебная задача" aria-label="Название учебной задачи" required><button type="submit" aria-label="Добавить задачу">+</button></form><div class="task-list" id="task-list"><div class="task"><button type="button" aria-label="Отметить задачу «Разобрать лекцию» выполненной"></button><div class="task-label"><b>Разобрать лекцию</b><small>Информатика · 30 минут</small></div></div><div class="task"><button type="button" aria-label="Отметить задачу «Решить практику» выполненной"></button><div class="task-label"><b>Решить практику</b><small>Математика · 45 минут</small></div></div><div class="task"><button type="button" aria-label="Отметить задачу «Подготовить проект» выполненной"></button><div class="task-label"><b>Подготовить проект</b><small>Дедлайн · пятница</small></div></div></div></div></div>
 </section>
-<section id="about"><div class="section-head"><div class="eyebrow">О проекте</div><h2>Учебный план, который работает на тебя</h2><p>StudyFlow — концепция цифрового помощника для студентов. Его задача — сделать учебную нагрузку понятной и помочь распределять время без лишней сложности.</p></div></section>
-<section id="features"><div class="section-head"><div class="eyebrow">Возможности</div><h2>Всё необходимое — под рукой</h2><p>Три базовых инструмента для организации учебного процесса.</p></div><div class="grid"><article class="card"><div class="emoji">🗓️</div><h3>Планирование</h3><p>Разделяй большие задания на небольшие шаги и назначай удобные сроки.</p></article><article class="card"><div class="emoji">🎯</div><h3>Приоритеты</h3><p>Сначала выполняй важные задачи и держи ближайшие дедлайны на виду.</p></article><article class="card"><div class="emoji">📈</div><h3>Прогресс</h3><p>Отмечай завершённые дела и замечай, как продвигаешься к цели.</p></article></div></section>
+<section id="about"><div class="planning-layout"><img class="planning-photo" src="images/planning.jpg" alt="Студент составляет учебный план"><div class="section-head"><div class="eyebrow">О проекте</div><h2>Учебный план, который работает на тебя</h2><p>StudyFlow — концепция цифрового помощника для студентов. Его задача — сделать учебную нагрузку понятной и помочь распределять время без лишней сложности.</p></div></div></section>
+<section id="features"><div class="section-head"><div class="eyebrow">Возможности</div><h2>Всё необходимое — под рукой</h2><p>Три базовых инструмента для организации учебного процесса.</p></div><div class="features-layout"><img class="student-photo" src="images/student.jpg" alt="Студент работает над учебными возможностями"><div class="grid"><article class="card"><div class="emoji">🗓️</div><h3>Планирование</h3><p>Разделяй большие задания на небольшие шаги и назначай удобные сроки.</p></article><article class="card"><div class="emoji">🎯</div><h3>Приоритеты</h3><p>Сначала выполняй важные задачи и держи ближайшие дедлайны на виду.</p></article><article class="card"><div class="emoji">📈</div><h3>Прогресс</h3><p>Отмечай завершённые дела и замечай, как продвигаешься к цели.</p></article></div></div></section>
 <section id="steps"><div class="section-head"><div class="eyebrow">Старт за три шага</div><h2>Начни с простого</h2></div><div class="steps"><article class="card"><span class="step-num">01</span><h3>Выгрузи задачи</h3><p>Запиши пары, проекты, контрольные и личные дела.</p></article><article class="card"><span class="step-num">02</span><h3>Расставь сроки</h3><p>Укажи дедлайны и оцени, сколько времени займёт каждое дело.</p></article><article class="card"><span class="step-num">03</span><h3>Двигайся по плану</h3><p>Проверяй список ежедневно и корректируй его по необходимости.</p></article></div></section>
 <section id="contacts"><div class="cta"><div><h2>Порядок начинается с одного шага</h2><p>Сохрани страницу и используй её как идею для своего учебного планирования.</p></div><a class="btn" href="mailto:studyflow@example.com">Связаться с проектом</a></div></section>
 </main><footer>© 2026 StudyFlow · Учебный концепт лендинга</footer>
+<script>
+const taskForm = document.getElementById('task-form');
+const taskInput = document.getElementById('task-input');
+const taskList = document.getElementById('task-list');
+const taskCounter = document.getElementById('task-counter');
+
+function updateTaskCounter() {
+  const tasks = taskList.querySelectorAll('.task');
+  const completed = taskList.querySelectorAll('.task.completed');
+  taskCounter.textContent = `Выполнено: ${completed.length} из ${tasks.length}`;
+}
+
+taskForm.addEventListener('submit', function (event) {
+  event.preventDefault();
+  const title = taskInput.value.trim();
+  if (!title) {
+    taskInput.focus();
+    return;
+  }
+
+  const task = document.createElement('div');
+  task.className = 'task';
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', `Отметить задачу «${title}» выполненной`);
+
+  const label = document.createElement('div');
+  label.className = 'task-label';
+  const name = document.createElement('b');
+  name.textContent = title;
+  label.appendChild(name);
+
+  task.append(button, label);
+  taskList.appendChild(task);
+  taskInput.value = '';
+  taskInput.focus();
+  updateTaskCounter();
+});
+
+taskList.addEventListener('click', function (event) {
+  const button = event.target.closest('.task button');
+  if (!button) return;
+
+  const task = button.closest('.task');
+  task.classList.toggle('completed');
+  const title = task.querySelector('b').textContent;
+  const isCompleted = task.classList.contains('completed');
+  button.setAttribute('aria-label', isCompleted
+    ? `Снять отметку выполнения с задачи «${title}»`
+    : `Отметить задачу «${title}» выполненной`);
+  updateTaskCounter();
+});
+
+const menuToggle = document.querySelector('.menu-toggle');
+const menu = document.getElementById('main-menu');
+
+function closeMenu() {
+  menu.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.setAttribute('aria-label', 'Открыть меню');
+  menuToggle.textContent = '☰';
+}
+
+menuToggle.addEventListener('click', function () {
+  const isOpen = menu.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+  menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+  menuToggle.textContent = isOpen ? '×' : '☰';
+});
+
+menu.addEventListener('click', function (event) {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  event.preventDefault();
+  const target = document.querySelector(link.getAttribute('href'));
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  closeMenu();
+});
+
+document.addEventListener('keydown', function (event) {
+  if (event.key === 'Escape') closeMenu();
+});
+
+window.addEventListener('resize', function () {
+  if (window.innerWidth > 760) closeMenu();
+});
+
+updateTaskCounter();
+</script>
 </body></html>
