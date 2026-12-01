@@ -1,0 +1,77 @@
+{
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+html {
+scroll-behavior: smooth;
+}
+body {
+font-family: Arial, sans-serif;
+background: #f8f7ff;
+color: #292442;
+line-height: 1.6;
+}
+header {
+background: #7562c9;
+color: white;
+padding: 25px 8%;
+}
+nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 15px;
+}
+nav a {
+color: white;
+text-decoration: none;
+margin: 0 10px;
+}
+h1, h2, h3 {
+color: #5946a5;
+}
+header h1 {
+color: white;
+}
+section {
+padding: 60px 8%;
+}
+button, .button, .btn {
+background: #7562c9;
+color: white;
+border: none;
+border-radius: 12px;
+padding: 12px 24px;
+cursor: pointer;
+text-decoration: none;
+}
+button:hover, .button:hover, .btn:hover {
+background: #5946a5;
+}
+.card, .feature, .benefit {
+background: white;
+border-radius: 18px;
+padding: 25px;
+box-shadow: 0 5px 20px rgba(70, 50, 120, 0.08);
+}
+img {
+max-width: 100%;
+height: auto;
+border-radius: 14px;
+}
+footer {
+background: #292442;
+color: white;
+padding: 30px 8%;
+text-align: center;
+}
+@media (max-width: 768px) {
+nav {
+flex-direction: column;
+}
+section {
+    padding: 35px 5%;
+}
+}
